@@ -29,7 +29,7 @@ export function detectVaguePhrases(input) {
   const lower = (input || '').toLowerCase();
   const found = [];
   for (const term of VAGUE_TERMS) {
-    const re = new RegExp('\\b' + term.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi');
+    const re = new RegExp(`\\b${term.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
     let m;
     while ((m = re.exec(lower)) !== null) {
       found.push({
@@ -48,7 +48,7 @@ export function isTentative(sentence) {
 
 export function certaintyReason(sentence) {
   const match = sentence.match(CERTAINTY_MARKERS);
-  return match ? 'Contains uncertain wording: "' + match[0] + '"' : '';
+  return match ? `Contains uncertain wording: "${match[0]}"` : '';
 }
 
 function originalCase(text, index, length) {
