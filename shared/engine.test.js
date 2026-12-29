@@ -16,8 +16,8 @@ test('every confirmed claim is traceable to an exact sentence from the input', (
     const r = analyze(sample.text);
     const sentences = segmentSentences(sample.text);
     for (const item of r.confirmed) {
-      assert.ok(sentences.includes(item.quote), `Quote missing for ${{item.dimension}`);
-      assert.ok(sample.text.includes(item.quote), `Source text missing for ${{item.dimension}`);
+      assert.ok(sentences.includes(item.quote), `Quote missing for ${item.dimension}`);
+      assert.ok(sample.text.includes(item.quote), `Source text missing for ${item.dimension}`);
     }
   }
 });
