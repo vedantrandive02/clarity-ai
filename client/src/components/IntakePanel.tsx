@@ -1,4 +1,4 @@
-import { AlertTriangle, Lock, Sparkles, Wand2 } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Keyboard, Lock, Sparkles, Trash2, Wand2 } from 'lucide-react';
 import { SAMPLES, wordCount } from '@shared';
 
 interface Props {
@@ -6,68 +6,127 @@ interface Props {
   activeInput: string;
   onChange: (value: string) => void;
   onAnalyze: () => void;
+  onSelectSample: (text: string) => void;
+  onClear: () => void;
 }
 
-export default function IntakePanel({ input, activeInput, onChange, onAnalyze }: Props) {
+const SAMPLE_HINTS: Record<string, string> = {
+  whatsapp: 'Messy voice-note transcript',
+  email: 'Detailed founder email',
+  'one-liner': 'Barely-there idea',
+  agency: 'Mixed certainty inquiry'
+};
+
+export default function IntakePanel({ input, activeInput, onChange, onAnalyze, onSelectSample, onClear }: Props) {
   const stale = Boolean(activeInput) && input.trim() !== activeInput.trim();
   const words = wordCount(input);
+  const chars = input.length;
 
   return (
-    <section className="card flex flex-col gap-4 p-5 lg:h-[calc(100vh-8.5rem)] lg:overflow-y-auto scroll-thin" aria-label="Request intake">
+    <section className="panel flex flex-col gap-5 p-5 sm:p-6 lg:sticky lg:top-[5.75rem]" aria-label="Request intake">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-white">1. Raw client request</h2>
-          <p className="mt-1 text-sm text-slate-400">Paste a WhatsApp message, email, transcript or one-liner.</p>
+          <p className="eyebrow">Step 01 · Input</p>
+          <h2 className="mt-1 text-xl font-bold tracking-tight" style={{ color: 'var(--text)' }}>Raw client request</h2>
+          <p className="mt-1 text-[13px] leading-relaxed" style={{ color: 'var(--text-2)' }}>
+            Paste a WhatsApp message, email, transcript or one-liner.
+          </p>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
+        <span className="pill shrink-0" style={{ borderColor: 'var(--ok-line)', background: 'var(--ok-soft)', color: 'var(--ok)' }}>
           <Lock className="h-3 w-3" /> Local only
         </span>
       </div>
 
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Try a sample</p>
-        <div className="flex flex-wrap gap-2">
+        <div className="mb-2.5 flex items-center justify-between">
+          <p className="eyebrow" style={{ color: 'var(--text-3)' }}>Try a sample</p>
+          <span className="text-[11px]" style={{ color: 'var(--text-3)' }}>One click to analyze</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
           {SAMPLES.map(sample => (
             <button
               key={sample.id}
               type="button"
-              onClick={() => onChange(sample.text)}
-              className="rounded-lg border border-slate-700/70 bg-slate-800/50 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-400/60 hover:bg-slate-800 hover:text-white"
+              onClick={() => onSelectSample(sample.text)}
+              className="group flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition hover:-translate-y-0.5"
+              style={{ borderColor: 'var(--line)', background: 'var(--surface-2)' }}
             >
-              <Sparkles className="mr-1 inline h-3 w-3 text-sky-400" />
-              {sample.title}
+              <span className="flex w-full items-center justify-between gap-1">
+                <span className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: 'var(--text)' }}>
+                  <Sparkles className="h-3.5 w-3.5" style={{ color: 'var(--brand)' }} />
+                  {sample.title}
+                </span>
+                <ArrowRight className="h-3 w-3 opacity-0 transition group-hover:opacity-100" style={{ color: 'var(--brand)' }} />
+              </span>
+              <span className="text-[11px]" style={{ color: 'var(--text-3)' }}>{SAMPLE_HINTS[sample.id] ?? 'Sample brief'}</span>
             </button>
           ))}
         </div>
       </div>
 
-      <label htmlFor="raw-request" className="sr-only">Raw client request text</label>
-      <textarea
-        id="raw-request"
-        value={input}
-        onChange={e => onChange(e.target.value)}
-        rows={14}
-        placeholder="e.g. We need a modern looking website for our boutique, maybe with payments. Need it ASAP, budget around ₹40k..."
-        className="min-h-[16rem] flex-1 resize-y rounded-xl border border-slate-700/80 bg-slate-950/70 p-4 text-sm leading-relaxed text-slate-100 placeholder:text-slate-500 focus:border-sky-400/70 focus:outline-none"
-      />
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between">
+          <label htmlFor="raw-request" className="text-xs font-semibold" style={{ color: 'var(--text-2)' }}>
+            Request text
+          </label>
+          {input && (
+            <button type="button" onClick={onClear} className="btn border-transparent! bg-transparent! px-1.5! py-1! text-[11px]!">
+              <Trash2 className="h-3 w-3" /> Clear
+            </button>
+          )}
+        </div>
+        <textarea
+          id="raw-request"
+          value={input}
+          onChange={e => onChange(e.target.value)}
+          rows={12}
+          spellCheck={false}
+          placeholder="e.g. We need a modern looking website for our boutique, maybe with payments. Need it ASAP, budget around ₹40k..."
+          className="field min-h-[15rem] w-full resize-y p-4 text-[13.5px] leading-relaxed"
+        />
+        <div className="flex items-center justify-between text-[11px]" style={{ color: 'var(--text-3)' }}>
+          <span>{words} words · {chars} characters</span>
+          <span className="inline-flex items-center gap-1">
+            <Keyboard className="h-3 w-3" /> Ctrl/⌘ + Enter
+          </span>
+        </div>
+      </div>
 
       {stale && (
-        <div role="status" className="flex items-start gap-2 rounded-lg border border-amber-400/30 bg-amber-400/10 p-3 text-xs text-amber-200">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>The brief below no longer matches your text. Re-run the analysis to refresh it.</span>
+        <div
+          role="status"
+          className="animate-rise flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-xs"
+          style={{ borderColor: 'var(--warn-line)', background: 'var(--warn-soft)', color: 'var(--warn)' }}
+        >
+          <span className="flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            Your text changed — the brief below is out of date.
+          </span>
+          <button
+            type="button"
+            onClick={onAnalyze}
+            className="font-bold underline underline-offset-2 hover:no-underline"
+          >
+            Refresh now
+          </button>
         </div>
       )}
 
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-xs text-slate-400">{words} words · analysed in your browser</span>
+      <div className="mt-auto flex flex-col gap-3">
         <button
           type="button"
           onClick={onAnalyze}
           disabled={!input.trim()}
-          className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-40"
+          className="btn btn-primary w-full"
         >
-          <Wand2 className="h-4 w-4" /> Analyze request
+          <Wand2 className="h-4 w-4" />
+          {stale ? 'Re-analyze request' : 'Analyze request'}
+          <ArrowRight className="h-4 w-4" />
         </button>
+        <p className="flex items-start gap-1.5 text-[11px] leading-relaxed" style={{ color: 'var(--text-3)' }}>
+          <Lock className="mt-0.5 h-3 w-3 shrink-0" style={{ color: 'var(--ok)' }} />
+          Analysis runs entirely in your browser. Your text is never uploaded, stored or logged.
+        </p>
       </div>
     </section>
   );
