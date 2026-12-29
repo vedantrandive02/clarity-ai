@@ -22,12 +22,20 @@ All twelve features planned for Round 2 are implemented and wired to a working U
 - **F11 Stale-input warning** — shown when the input no longer matches the analysed text.
 - **F12 Responsive workspace** — split-pane on desktop, stacked on mobile, accessible labels and focus outlines.
 
+## UI/UX design system
+
+- **Visual hierarchy:** sticky glass header, numbered step eyebrows (`01 · Input`, `02 · Output`), tokenised dark theme with a one-click light theme (persisted in `localStorage`).
+- **Readability at a glance:** animated radial completeness ring (`ScoreRing.tsx`), readiness badge, clickable stat tiles, and a 12-tile coverage map colour-coded by confirmed / assumed / missing status.
+- **Four separated views:** tabbed `Confirmed`, `Missing`, `Questions` and `Assumptions` panels (plus an `Overview` action plan), each with section-level copy actions and tailored empty states.
+- **Feedback and speed:** one-click sample cards that analyze immediately, stale-input banner with inline refresh, `Ctrl/⌘ + Enter` shortcut, toast confirmations for copy/download/analysis, and quote blocks that visually tie every fact to the client's exact words.
+- **Polish:** custom SVG brand favicon, focus-visible rings, reduced-motion support, thin scrollbars and horizontal tab scrolling on narrow screens.
+
 ## Technology and implementation details
 
 - **Frontend:** React 19, TypeScript 5.9, Vite 7, Tailwind CSS 4, lucide-react.
 - **Engine:** deterministic pure ES modules in `shared/` with a TypeScript declaration contract (`shared/index.d.ts`). Sentence segmentation → per-dimension lexical rules → certainty filter → tagged inference → vague detection → transparent scoring → Markdown export.
 - **Backend:** Node 20+ / Express 4. Serves the production React build, `GET /api/health`, and opt-in `POST /api/analyze`.
-- **Tests:** `node --test shared/*.test.js` — 7 test groups covering empty input, quote traceability across all 4 samples, tentative demotion, tagged inference, vague detection, assumption locking, and scoring formula. CI runs `npm ci`, `npm test`, and `npm run build` in the cloud via GitHub Actions.
+- **Tests:** `node --test shared/*.test.js` — 7 test groups covering empty input, quote traceability across all 4 samples, tentative demotion, tagged inference, vague detection, assumption locking, and scoring formula. CI runs `npm install`, `npm test`, and `npm run build` on Node 22 in the cloud via GitHub Actions.
 - **Deployment:** Vercel Services (`vercel.json` declares `client` Vite and `server` Express services, plus `/api/(.*)` and `/(.*)` rewrites) serving the SPA and Express API from one public link. `api/index.js` remains available as a classic serverless entry point.
 
 ## Explanation of changes made to the original plan
