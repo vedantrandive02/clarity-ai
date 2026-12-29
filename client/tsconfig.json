@@ -10,6 +10,10 @@
     "noEmit": true,
     "isolatedModules": true,
     "allowJs": true,
+    "baseUrl": ".",
+    "paths": {
+      "@shared": ["../shared/index.d.ts"]
+    },
     "types": ["vite/client"]
   },
   "include": ["src", "../shared/index.d.ts"]
