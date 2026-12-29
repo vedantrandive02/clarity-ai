@@ -33,7 +33,7 @@ export function analyze(rawInput, lockedAssumptionIds = []) {
         question: dim.question
       });
       assumptions.push({
-        id: `assume_${{dim.id}`,
+        id: `assume_${dim.id}`,
         dimension: dim.id,
         label: dim.label,
         value: dim.defaultValue,
@@ -79,7 +79,7 @@ export function analyze(rawInput, lockedAssumptionIds = []) {
         value: rule.value,
         quote: evidence,
         inferred: true,
-        inferenceNote: `Inferred from ${{rule.basis}; confirm with the client.`
+        inferenceNote: `Inferred from ${rule.basis}; confirm with the client.`
       });
     }
   }
@@ -104,7 +104,7 @@ export function analyze(rawInput, lockedAssumptionIds = []) {
       sentences: sentences.length,
       vagueCount: vaguePhrases.length,
       confirmedCount: confirmed.length,
-      missingCount: missing.filter(m => !lockedIds.has(`assume_${{m.dimension}`)).length
+      missingCount: missing.filter(m => !lockedIds.has(`assume_${m.dimension}`)).length
     },
     confirmed,
     missing,
@@ -127,7 +127,7 @@ export function scoreCompleteness(confirmedCount, lockedCount) {
     confirmedCount,
     lockedCount,
     percentage,
-    formula: `(${{confirmedCount} confirmed + ${{lockedCount} locked assumptions) / ${{total} dimensions = ${{percentage}%`
+    formula: `(${confirmedCount} confirmed + ${lockedCount} locked assumptions) / ${total} dimensions = ${percentage}%`
   };
 }
 
@@ -146,7 +146,7 @@ function buildQuestions(missing, vaguePhrases) {
       label: m.label,
       priority: m.priority,
       question: m.question,
-      context: m.tentativeQuote ? `You mentioned "${{m.tentativeQuote}" — ${{m.reason}` : m.whyItMatters
+      context: m.tentativeQuote ? `You mentioned "${m.tentativeQuote}" — ${m.reason}` : m.whyItMatters
     }))
     .sort((a, b) => rank[a.priority] - rank[b.priority]);
 
@@ -155,7 +155,7 @@ function buildQuestions(missing, vaguePhrases) {
         dimension: 'vague-language',
         label: 'Vague wording',
         priority: 'high',
-        question: `Could you pin down ${{vaguePhrases.slice(0, 4).map(v => '"' + v.phrase + '"').join(', ')}${{vaguePhrases.length > 4 ? ' and similar terms' : ''}?`,
+        question: `Could you pin down ${vaguePhrases.slice(0, 4).map(v => `"${v.phrase}"`).join(', ')}${vaguePhrases.length > 4 ? ' and similar terms' : ''}?`,
         context: vaguePhrases[0].suggestion
       }]
     : [];
@@ -166,32 +166,32 @@ function buildQuestions(missing, vaguePhrases) {
 function extractSnippet(sentence, dim) {
   const cleaned = sentence.replace(/\s+/g, ' ').trim();
   const limit = dim.id === 'deliverable' ? 110 : 90;
-  return cleaned.length > limit ? `${{cleaned.slice(0, limit - 1)}…` : cleaned;
+  return cleaned.length > limit ? `${cleaned.slice(0, limit - 1)}…` : cleaned;
 }
 
 export function exportMarkdown(result) {
   const lines = [
     '# Project Brief — Clarity AI',
     '',
-    `**Completeness:** ${{result.completeness.percentage}% (${{result.readiness.label})`,
-    `**Formula:** ${{result.completeness.formula}`,
+    `**Completeness:** ${result.completeness.percentage}% (${result.readiness.label})`,
+    `**Formula:** ${result.completeness.formula}`,
     '',
     '## Confirmed requirements (from client words)',
     ...result.confirmed.map(c =>
-      `- **${{c.label}**: ${{c.value}${{c.inferred ? ' _(inferred — confirm)_' : ''}  \n  > "${{c.quote}"`
+      `- **${c.label}**: ${c.value}${c.inferred ? ' _(inferred — confirm)_' : ''}  \n  > "${c.quote}"`
     ),
     '',
     '## Confirmed assumptions (reviewer-locked)',
     ...(result.lockedAssumptions.length
-      ? result.lockedAssumptions.map(a => `- **${{a.label}**: ${{a.value} _(assumption — ${{a.rationale})_`)
+      ? result.lockedAssumptions.map(a => `- **${a.label}**: ${a.value} _(assumption — ${a.rationale})_`)
       : ['- None locked yet.']),
     '',
     '## Open questions for the client',
-    ...result.questions.map(q => `${{q.order}. ${{q.question}`),
+    ...result.questions.map(q => `${q.order}. ${q.question}`),
     '',
     '## Vague language to pin down',
     ...(result.vaguePhrases.length
-      ? result.vaguePhrases.map(v => `- "${{v.phrase}" — ${{v.suggestion}`)
+      ? result.vaguePhrases.map(v => `- "${v.phrase}" — ${v.suggestion}`)
       : ['- None detected.']),
     '',
     '---',
