@@ -2,6 +2,8 @@
 
 **Team Blue Lock · We Code Coders Hackathon**
 
+**Live demo:** https://clarity-ai-kappa-six.vercel.app · **Repository:** https://github.com/vedantrandive02/clarity-ai
+
 Clarity AI reads a messy client request and instantly separates what the client **actually confirmed**, what is **missing**, and the **exact questions to ask next** — so a builder can send a clear, honest brief instead of guessing.
 
 > **Privacy by default:** analysis runs entirely in the browser. No accounts, no database, no analytics, and no client text leaves the machine. The included Express server hosts the built app and exposes an **opt-in** analysis API that is disabled unless `ENABLE_ANALYZE_API=true`.
@@ -69,7 +71,7 @@ ENABLE_ANALYZE_API=false
 
 ## Deploy to Vercel
 
-Import this repository in Vercel. `vercel.json` runs `npm run build`, publishes `client/dist`, and routes `/api/*` to the Express serverless entry at `api/index.js`.
+Import this repository in Vercel. `vercel.json` declares two services (`client` as Vite, `server` as Express) with top-level rewrites: `/api/(.*)` → `server` and `/(.*)` → `client`. The Express service serves `/api/health` and the opt-in `/api/analyze` endpoint.
 
 ## Repository layout
 
