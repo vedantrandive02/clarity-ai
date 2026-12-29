@@ -25,7 +25,7 @@ export const DIMENSIONS = [
     whyItMatters: 'Determines architecture, tooling, testing and hosting cost.',
     question: 'Which platforms must it run on (web, iOS, Android, desktop, integrations)?',
     patterns: [
-      /\b(?:web|website|browser|mobile|ios|android|windows|macos|desktop|tablet|responsive|pwa|shopify|wordpress|react\s*native|flutter)\b/i
+      /\b(?:web|mobile|ios|android|windows|macos|desktop|tablet|responsive|pwa|shopify|wordpress|react\s*native|flutter)\b/i
     ],
     defaultValue: 'Responsive web application',
     defaultRationale: 'Most requests start on the web; confirm before estimating.'
@@ -110,7 +110,7 @@ export const DIMENSIONS = [
     whyItMatters: 'External APIs and accounts introduce credentials, costs and failure modes.',
     question: 'Which external services, APIs or existing tools must this connect to?',
     patterns: [
-      /\b(?:integrat\w*|api|payment\s*gateway|razorpay|stripe|paypal|upi|gmail|slack|whatsapp|notion|zapier|crm|erp|google\s*analytics|firebase|supabase|auth0|shopify|mailchimp|sendgrid|webhook|sms|database|postgres|mysql|mongo)\b/i
+      /\b(?:integrat\w*|api|payment\s*gateway|razorpay|stripe|paypal|upi|gmail|slack|whatsapp|telegram|bot|notion|zapier|crm|erp|google\s*analytics|firebase|supabase|auth0|shopify|mailchimp|sendgrid|webhook|sms|database|postgres|mysql|mongo)\b/i
     ],
     defaultValue: 'No third-party integrations in the first release',
     defaultRationale: 'Keeps the initial estimate self-contained; add integrations explicitly.'
