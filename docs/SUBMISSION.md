@@ -1,6 +1,9 @@
 # Round 2 Submission Notes — Clarity AI (Team Blue Lock)
 
-Repository: `https://github.com/vedantrandive02/clarity-ai`
+- **Team:** Blue Lock · **Team lead / GitHub:** `vedantrandive02` · **Contact:** `randivevedant02@gmail.com`
+- **Repository:** https://github.com/vedantrandive02/clarity-ai
+- **Live demo:** https://clarity-ai-kappa-six.vercel.app
+- **CI:** GitHub Actions — `npm install`, `npm test`, `npm run build` (passing on `main`)
 
 ## Completed features (F1–F12)
 
@@ -25,7 +28,7 @@ All twelve features planned for Round 2 are implemented and wired to a working U
 - **Engine:** deterministic pure ES modules in `shared/` with a TypeScript declaration contract (`shared/index.d.ts`). Sentence segmentation → per-dimension lexical rules → certainty filter → tagged inference → vague detection → transparent scoring → Markdown export.
 - **Backend:** Node 20+ / Express 4. Serves the production React build, `GET /api/health`, and opt-in `POST /api/analyze`.
 - **Tests:** `node --test shared/*.test.js` — 7 test groups covering empty input, quote traceability across all 4 samples, tentative demotion, tagged inference, vague detection, assumption locking, and scoring formula. CI runs `npm ci`, `npm test`, and `npm run build` in the cloud via GitHub Actions.
-- **Deployment:** Vercel (`vercel.json` + `api/index.js`) serving the SPA and Express API from one public link.
+- **Deployment:** Vercel Services (`vercel.json` declares `client` Vite and `server` Express services, plus `/api/(.*)` and `/(.*)` rewrites) serving the SPA and Express API from one public link. `api/index.js` remains available as a classic serverless entry point.
 
 ## Explanation of changes made to the original plan
 
